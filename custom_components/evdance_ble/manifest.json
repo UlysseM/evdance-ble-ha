@@ -1,0 +1,22 @@
+{
+  "domain": "evdance_ble",
+  "name": "EVDANCE BLE",
+  "bluetooth": [
+    {
+      "local_name": "ACS*",
+      "connectable": true
+    },
+    {
+      "local_name": "EVDANCE*",
+      "connectable": true
+    }
+  ],
+  "codeowners": ["@UlysseM"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/UlysseM/evdance-ble-ha",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/UlysseM/evdance-ble-ha/issues",
+  "requirements": ["bleak-retry-connector>=3.5.0"],
+  "version": "0.1.0"
+}

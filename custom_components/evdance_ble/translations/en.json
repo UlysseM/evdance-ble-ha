@@ -1,0 +1,113 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Confirm EVDANCE charger",
+        "description": "Do you want to set up **{name}** (`{address}`)?"
+      },
+      "user": {
+        "title": "Select EVDANCE charger",
+        "description": "Choose a Bluetooth device discovered by Home Assistant, or choose manual entry if the charger is not currently advertising.",
+        "data": {
+          "address": "Bluetooth device"
+        }
+      },
+      "manual": {
+        "title": "Add EVDANCE charger manually",
+        "description": "Enter your charger's Bluetooth MAC address. The advertised device name (for example `EVDANCE0000000000000`) is used during the BLE handshake when the adapter does not receive it in scan responses.",
+        "data": {
+          "address": "Bluetooth MAC address",
+          "device_name": "Advertised device name (optional)",
+          "user_id": "User ID (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Enter a valid Bluetooth MAC address (for example AA:BB:CC:DD:EE:FF)."
+    },
+    "abort": {
+      "already_configured": "This EVDANCE charger is already configured."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ble_connected": {
+        "name": "Bluetooth connection"
+      },
+      "plugged_in": {
+        "name": "Plugged in"
+      },
+      "charging": {
+        "name": "Charging"
+      },
+      "charge_complete": {
+        "name": "Charge complete"
+      }
+    },
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "voltage": {
+        "name": "Voltage"
+      },
+      "current": {
+        "name": "Current"
+      },
+      "power": {
+        "name": "Power"
+      },
+      "energy": {
+        "name": "Energy delivered"
+      },
+      "total_energy": {
+        "name": "Total energy delivered"
+      },
+      "charge_duration": {
+        "name": "Charge duration"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting_connect_ev": "Waiting for vehicle",
+          "wait_charge": "Connected (waiting to charge)",
+          "charging": "Charging",
+          "charging_complete": "Charging complete",
+          "failed_over_temperature": "Fault: Over temperature",
+          "failed_over_voltage_under_voltage": "Fault: Over/under voltage",
+          "failed_overcurrent": "Fault: Overcurrent",
+          "failed_leakage": "Fault: Current leakage",
+          "failed_communication_exception": "Fault: Communication error",
+          "failed_not_earthed": "Fault: Not earthed",
+          "failed_contactor_sticking": "Fault: Contactor sticking",
+          "failed_leakage_check_fail": "Fault: Leakage self-check failed",
+          "failed_phase_loss": "Fault: Phase loss",
+          "undervolt": "Fault: Under voltage",
+          "overvolt": "Fault: Over voltage",
+          "permanentover": "Fault: Permanent overcurrent",
+          "abnormalpower": "Fault: Abnormal power",
+          "connectorover": "Fault: Connector over temperature",
+          "plugover": "Fault: Plug over temperature",
+          "emergencystop_fault": "Fault: Emergency stop",
+          "groundingrelay_fault": "Fault: Grounding relay",
+          "vehicleenddiode_fault": "Fault: Vehicle diode",
+          "unknown_fault": "Unknown fault"
+        }
+      }
+    },
+    "switch": {
+      "charging_control": {
+        "name": "Charging"
+      },
+      "plug_and_charge": {
+        "name": "Plug and charge"
+      }
+    },
+    "number": {
+      "max_current": {
+        "name": "Charging current limit"
+      }
+    }
+  }
+}
