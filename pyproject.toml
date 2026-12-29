@@ -1,0 +1,19 @@
+[project]
+name = "evdance-ble-ha"
+version = "0.1.0"
+description = "Home Assistant custom integration for EVDANCE EV chargers over Bluetooth Low Energy"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["custom_components.evdance_ble"]
+combine-as-imports = true

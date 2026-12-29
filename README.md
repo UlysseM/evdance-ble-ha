@@ -1,5 +1,8 @@
 # EVDANCE BLE for Home Assistant
 
+[![Validate](https://github.com/UlysseM/evdance-ble-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/UlysseM/evdance-ble-ha/actions/workflows/validate.yml)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=UlysseM&repository=evdance-ble-ha&category=integration)
+
 A native Home Assistant Bluetooth custom integration for EVDANCE EV chargers (`com.yccteam.evdance`), built directly on Home Assistant's built-in Bluetooth stack (`bluetooth_adapters` + `bleak-retry-connector`) with no MQTT broker or cloud account required.
 
 ## What is this project, and why does it exist?
@@ -33,8 +36,10 @@ For details on the reverse-engineered BLE framing, message types, and Data Point
 
 ### HACS (Custom Repository)
 
+Click the **Add to Home Assistant** badge above, or add it manually:
+
 1. In Home Assistant, open **HACS** → **Integrations** → menu (`⋮`) → **Custom repositories**.
-2. Add this repository URL with category **Integration**.
+2. Add `https://github.com/UlysseM/evdance-ble-ha` with category **Integration**.
 3. Install **EVDANCE BLE** and restart Home Assistant.
 
 ## Setup

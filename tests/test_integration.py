@@ -6,6 +6,7 @@ import asyncio
 import json
 from pathlib import Path
 import struct
+import tomllib
 import unittest
 from unittest.mock import AsyncMock, patch
 
@@ -84,6 +85,13 @@ class TestMetadataAndTranslations(unittest.TestCase):
     def test_hacs_json(self) -> None:
         hacs = json.loads((COMPONENT_DIR.parent.parent / "hacs.json").read_text())
         self.assertIn("name", hacs)
+
+    def test_pyproject_version_matches_manifest(self) -> None:
+        manifest = json.loads((COMPONENT_DIR / "manifest.json").read_text())
+        pyproject = tomllib.loads(
+            (COMPONENT_DIR.parent.parent / "pyproject.toml").read_text()
+        )
+        self.assertEqual(pyproject["project"]["version"], manifest["version"])
 
     def test_strings_and_translations_cover_all_entities_and_statuses(self) -> None:
         strings = json.loads((COMPONENT_DIR / "strings.json").read_text())
