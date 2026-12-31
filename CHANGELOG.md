@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.1] - 2026-12-30
+
+- Bumped integration version to `1.0.1` (includes `energy.ev_charging` category, `device` integration type, and HACS/Hassfest CI validation).
+
 ## [0.1.0] - 2026-12-28
 
 - Initial release of the native Home Assistant **EVDANCE BLE** integration (`evdance_ble`).
